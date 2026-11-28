@@ -1,12 +1,237 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mini-guit Brench Teste </title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f7f4">
+    <meta name="description" content="Um guia rápido e direto para os comandos essenciais do Git.">
+    <title>Git — guia rápido</title>
+    <style>
+        :root {
+            color-scheme: light;
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            color: #242824;
+            background: #f7f7f4;
+            font-synthesis: none;
+            text-rendering: optimizeLegibility;
+            --muted: #777c75;
+            --line: #e5e6df;
+            --accent: #286344;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 64px 24px 48px;
+        }
+
+        header {
+            padding-bottom: 36px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .eyebrow {
+            margin: 0 0 14px;
+            color: var(--accent);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            font-weight: 650;
+            letter-spacing: -0.07em;
+            line-height: 1;
+        }
+
+        .intro {
+            max-width: 480px;
+            margin: 16px 0 0;
+            color: var(--muted);
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+
+        main {
+            padding-top: 12px;
+        }
+
+        section {
+            padding: 26px 0;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .number {
+            color: var(--accent);
+            font-size: 0.75rem;
+            font-variant-numeric: tabular-nums;
+            font-weight: 700;
+        }
+
+        h2 {
+            margin: 0;
+            font-size: 1.1rem;
+            font-weight: 620;
+            letter-spacing: -0.02em;
+        }
+
+        .command {
+            display: grid;
+            grid-template-columns: minmax(190px, 0.8fr) 1.2fr;
+            gap: 8px 20px;
+            align-items: baseline;
+            padding: 8px 0;
+        }
+
+        code {
+            color: #263d30;
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+            font-size: 0.88rem;
+        }
+
+        .command p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .warning {
+            margin: 14px 0 0;
+            padding: 12px 14px;
+            border-left: 2px solid #bc8050;
+            background: #f1eee7;
+            color: #675642;
+            font-size: 0.85rem;
+            line-height: 1.55;
+        }
+
+        .warning code {
+            color: inherit;
+        }
+
+        footer {
+            padding-top: 24px;
+            color: var(--muted);
+            font-size: 0.82rem;
+        }
+
+        footer a {
+            color: inherit;
+            text-decoration-color: #b7bbb3;
+            text-underline-offset: 3px;
+        }
+
+        footer a:hover {
+            color: var(--accent);
+        }
+
+        @media (max-width: 520px) {
+            body {
+                padding: 40px 20px 32px;
+            }
+
+            .command {
+                grid-template-columns: 1fr;
+                gap: 3px;
+                padding: 10px 0;
+            }
+        }
+    </style>
 </head>
 <body>
-    <a1 href="https://www.youtube.com/watch?v=5qap5aO4i9A" target="_blank">Link gpara o vídeo</a1>
-    <a1 href="https://www.youtube.com/watch?v=5qap5aO4i9A" target="_blank">Link gpara o vídeo</a1>
+    <header>
+        <p class="eyebrow">Referência essencial</p>
+        <h1>Git, sem complicação.</h1>
+        <p class="intro">Os comandos mais usados para iniciar um repositório, acompanhar mudanças e trabalhar com branches.</p>
+    </header>
+
+    <main>
+        <section aria-labelledby="inicio">
+            <div class="section-heading">
+                <span class="number">01</span>
+                <h2 id="inicio">Começar</h2>
+            </div>
+            <div class="command"><code>git init</code><p>Inicia um repositório na pasta atual.</p></div>
+            <div class="command"><code>git clone &lt;url&gt;</code><p>Clona um repositório remoto para o computador.</p></div>
+        </section>
+
+        <section aria-labelledby="alteracoes">
+            <div class="section-heading">
+                <span class="number">02</span>
+                <h2 id="alteracoes">Registrar alterações</h2>
+            </div>
+            <div class="command"><code>git status</code><p>Mostra o estado dos arquivos e da área de preparação.</p></div>
+            <div class="command"><code>git add &lt;arquivo&gt;</code><p>Prepara um arquivo para o próximo commit.</p></div>
+            <div class="command"><code>git add .</code><p>Prepara todas as alterações da pasta atual.</p></div>
+            <div class="command"><code>git commit -m "mensagem"</code><p>Salva as alterações preparadas no histórico local.</p></div>
+        </section>
+
+        <section aria-labelledby="reversao">
+            <div class="section-heading">
+                <span class="number">03</span>
+                <h2 id="reversao">Desfazer</h2>
+            </div>
+            <div class="command"><code>git reset --soft HEAD~1</code><p>Desfaz o último commit e mantém as alterações preparadas.</p></div>
+            <div class="command"><code>git reset HEAD~1</code><p>Desfaz o último commit e mantém as alterações nos arquivos, fora da área de preparação.</p></div>
+            <div class="command"><code>git checkout -- &lt;arquivo&gt;</code><p>Descarta alterações não confirmadas de um arquivo.</p></div>
+            <p class="warning">Atenção: <code>reset</code> e <code>checkout --</code> podem descartar trabalho. Confira o estado do repositório antes de usá-los.</p>
+            <p class="intro">Em operações específicas, <code>git switch</code> e <code>git restore</code> são alternativas mais claras ao comando <code>checkout</code>.</p>
+        </section>
+
+        <section aria-labelledby="branches">
+            <div class="section-heading">
+                <span class="number">04</span>
+                <h2 id="branches">Branches</h2>
+            </div>
+            <div class="command"><code>git branch</code><p>Lista as branches existentes.</p></div>
+            <div class="command"><code>git branch &lt;nome&gt;</code><p>Cria uma branch.</p></div>
+            <div class="command"><code>git checkout &lt;nome&gt;</code><p>Alterna para uma branch existente.</p></div>
+            <div class="command"><code>git checkout -b &lt;nome&gt;</code><p>Cria uma branch e alterna para ela.</p></div>
+        </section>
+
+        <section aria-labelledby="remoto">
+            <div class="section-heading">
+                <span class="number">05</span>
+                <h2 id="remoto">Sincronizar</h2>
+            </div>
+            <div class="command"><code>git fetch</code><p>Busca atualizações remotas sem integrá-las à branch atual.</p></div>
+            <div class="command"><code>git pull</code><p>Busca e integra alterações do repositório remoto.</p></div>
+            <div class="command"><code>git push</code><p>Publica os commits locais no repositório remoto.</p></div>
+        </section>
+
+        <section aria-labelledby="observacoes">
+            <div class="section-heading">
+                <span class="number">06</span>
+                <h2 id="observacoes">Observações importantes</h2>
+            </div>
+            <div class="command"><code>Commit</code><p>Registra uma versão das alterações no histórico local.</p></div>
+            <div class="command"><code>Push</code><p>Publica os commits no repositório remoto, como o GitHub.</p></div>
+            <div class="command"><code>Pull</code><p>Atualiza o repositório local com as alterações remotas.</p></div>
+            <div class="command"><code>Fetch</code><p>Consulta atualizações remotas sem aplicá-las automaticamente.</p></div>
+            <div class="command"><code>Reset</code><p>Use com atenção: dependendo da opção, pode descartar alterações.</p></div>
+            <div class="command"><code>Checkout</code><p>É um comando tradicional; em operações específicas, pode ser substituído por <code>git switch</code> e <code>git restore</code>.</p></div>
+        </section>
+    </main>
+
+    <footer>
+        <a href="https://sergioreoli.github.io/">Sergio ReOli</a>
+        <span aria-hidden="true"> · </span>
+        <span>Um guia rápido de Git</span>
+    </footer>
 </body>
 </html>
